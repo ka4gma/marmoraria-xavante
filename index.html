@@ -103,6 +103,9 @@ p{margin:0}
 .hero-slab{position:relative;aspect-ratio:4/5;margin-bottom:3rem}
 
 /* photo placeholders: "a preencher" */
+.photo{margin:0;overflow:hidden;background:#23201d}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;right:.6rem;bottom:.6rem;font-size:.72rem;background:rgba(21,20,19,.75);color:var(--on-dark-soft);padding:.25rem .5rem}
 .fill{position:relative;border:2px dashed var(--action);display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;overflow:hidden;color:var(--on-dark)}
 .fill.slab-dark{background:
   radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.06),transparent 60%),
@@ -131,9 +134,12 @@ section{position:relative}
 .stone{padding:1.75rem 1.5rem 2rem 0;border-bottom:1px solid var(--line-light)}
 .stone+.stone{padding-left:1.5rem;border-left:1px solid var(--line-light)}
 .swatch{height:120px;margin-bottom:1.25rem;border-radius:1px}
+.sw-marmore{background:url(fotos/marmore.jpg) center/cover!important;}
 .sw-marmore{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .03' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .3 0 0 0 -14 6.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)' opacity='.6'/%3E%3C/svg%3E") center/cover,#f7f4ee;box-shadow:inset 0 0 0 1px var(--line-light)}
+.sw-granito{background:url(fotos/granito.jpg) center/cover!important;}
 .sw-granito{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .74 0 0 0 0 .68 0 0 0 2.2 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),#1b1a19}
 .sw-nano{background:linear-gradient(100deg,rgba(255,255,255,.5),transparent 45%),#f9f9f7;box-shadow:inset 0 0 0 1px var(--line-light)}
+.sw-import{background:url(fotos/importada.jpg) center/cover!important;}
 .sw-import{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .006' numOctaves='5' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .66 0 0 0 0 .42 0 0 0 -10 5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)' opacity='.85'/%3E%3C/svg%3E") center/cover,#3a2f27}
 .stone h3{font-size:1.6rem;margin-bottom:.5rem}
 .stone p{color:var(--ink-soft);font-size:.97rem}
@@ -194,7 +200,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 
 /* gallery */
 .gal-wrap{position:relative}
-.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,520px);gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(1.25rem,(100% - 1200px)/2) 1.5rem;scrollbar-width:thin;overscroll-behavior-x:contain}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,520px);gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(1.25rem,(100% - 1200px)/2) 1.5rem;scroll-padding-inline:max(1.25rem,(100% - 1200px)/2);scrollbar-width:thin;overscroll-behavior-x:contain}
 .gallery:focus-visible{outline-offset:-2px}
 .gallery figure{margin:0;scroll-snap-align:start}
 .gallery .fill{aspect-ratio:4/5}
@@ -292,10 +298,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         <a href="tel:+5571991690578">(71) 99169-0578</a>
       </p>
     </div>
-    <div class="hero-slab fill slab-dark" role="img" aria-label="Espaço reservado para foto: bancada de cozinha em granito">
-      <span class="tag">Foto a preencher</span>
-      <p class="cap">Bancada de cozinha em granito<small>Foto vertical, mín. 1200 × 1500 px</small></p>
-    </div>
+    <figure class="hero-slab photo">
+      <img src="fotos/abertura.jpg" width="1200" height="1500" alt="Bancada de granito escuro polido com torneira preta, diante de uma janela" fetchpriority="high">
+      <figcaption>Foto ilustrativa (Unsplash)</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -311,6 +317,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       <article class="stone"><div class="swatch sw-nano" aria-hidden="true"></div><h3>Supernano</h3><p>Superfície branca e uniforme.</p></article>
       <article class="stone"><div class="swatch sw-import" aria-hidden="true"></div><h3>Importadas</h3><p>Pedras de fora para projetos especiais.</p></article>
     </div>
+    <p style="margin-top:.75rem;font-size:.8rem;color:var(--ink-soft)">Amostras ilustrativas (Unsplash), não são pedras do estoque.</p>
     <div class="fill-text rv" style="margin-top:1.5rem"><span class="tag">A preencher</span><p>Cores e nomes de cada pedra trabalhada (ex.: Preto São Gabriel, …), com foto da amostra.</p></div>
     <div class="note rv">
       <blockquote>O que sai da oficina:</blockquote>
